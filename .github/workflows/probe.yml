@@ -4,9 +4,6 @@ on:
   issues:
     types: [labeled]
   workflow_dispatch: {}
-concurrency:
-  group: pipeline-dispatch
-  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
@@ -14,6 +11,9 @@ jobs:
     if: >-
       github.event_name != 'issues' ||
       github.event.label.name == 'pipeline:queued'
+    concurrency:
+      group: pipeline-dispatch
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
